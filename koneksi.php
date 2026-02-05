@@ -1,11 +1,11 @@
 <?php
 session_start();
 
-if (aession_status() == PHP_SESSION_NONE) {
+if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 
-$koneksi = mysqli_connect("localhost", "root", "", "eperpus");
+$koneksi = mysqli_connect("localhost", "root", "", "e_perpus");
 
 //check connection
 if (mysqli_connect_errno()) {

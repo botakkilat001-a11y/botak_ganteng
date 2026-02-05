@@ -1,3 +1,6 @@
+<?php
+include "koneksi.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,7 +12,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>SB Admin 2 - Login</title>
+    <title>login perpustakaan</title>
 
     <!-- Custom fonts for this template-->
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
@@ -41,14 +44,42 @@
                                     <div class="text-center">
                                         <h1 class="h4 text-gray-900 mb-4">Welcome Back!</h1>
                                     </div>
-                                    <form class="user">
+
+
+                                    <?php
+                                    if (isset($_POST['login'])) {
+                                        $username = $_POST['username'];
+                                        $password = md5($_POST['password']);
+
+                                        $data = mysqli_query($koneksi, "SELECT * FROM user
+                                         WHERE username='$username' AND password='$password'");
+                                         $cek = mysqli_num_rows($data);
+
+                                         if ($cek > 0) {
+                                            $_SESSION['user'] = mysqli_fetch_array($data);
+                                            echo '<script>
+                                            alert("Login Berhasil");
+                                            location.href = "index.php";
+                                            </script>';
+
+                                            } else {
+                                                echo '<script>
+                                                alert("Login Gagal: Cek username dan password anda!");
+                                                </script>';
+
+                                            }
+                                         }
+                                    ?>
+
+                                         <!-- Data user (contoh statis) -->
+                                       
+                                    <form method="post" class="user">
                                         <div class="form-group">
-                                            <input type="email" class="form-control form-control-user"
-                                                id="exampleInputEmail" aria-describedby="emailHelp"
-                                                placeholder="Enter Email Address...">
+                                            <input type="text" name="username"class="form-control form-control-user"
+                                                placeholder="Enter Username Address...">
                                         </div>
                                         <div class="form-group">
-                                            <input type="password" class="form-control form-control-user"
+                                            <input type="password" name="password" class="form-control form-control-user"
                                                 id="exampleInputPassword" placeholder="Password">
                                         </div>
                                         <div class="form-group">
@@ -58,18 +89,12 @@
                                                     Me</label>
                                             </div>
                                         </div>
-                                        <a href="index.html" class="btn btn-primary btn-user btn-block">
+                                        <button type="submit" name="login" value="login" class="btn btn-primary btn-user btn-block">
                                             Login
-                                        </a>
-                                        <hr>
-                                        <a href="index.html" class="btn btn-google btn-user btn-block">
-                                            <i class="fab fa-google fa-fw"></i> Login with Google
-                                        </a>
-                                        <a href="index.html" class="btn btn-facebook btn-user btn-block">
-                                            <i class="fab fa-facebook-f fa-fw"></i> Login with Facebook
-                                        </a>
+                                        </button>
+                                        
                                     </form>
-                                    <hr>
+                                    <hr> 
                                     <div class="text-center">
                                         <a class="small" href="forgot-password.html">Forgot Password?</a>
                                     </div>
