@@ -84,18 +84,11 @@ if (!isset($_SESSION['user'])) {
            if($_SESSION['user']['level'] != 'peminjam') :
             ?>
             <li class="nav-item">
-                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
-                    aria-expanded="true" aria-controls="collapseTwo">
+                 <a class="nav-link collapsed" href="index.php?page=kategori" >
                     <i class="fas fa-fw fa-cog"></i>
                     <span>kategori</span>
                 </a>
-                <!-- <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Custom Components:</h6>
-                        <a class="collapse-item" href="buttons.html">Buttons</a>
-                        <a class="collapse-item" href="cards.html">Cards</a>
-                    </div>
-                </div> -->
+               
             </li>
             <?php endif; ?>
 
@@ -105,9 +98,12 @@ if (!isset($_SESSION['user'])) {
             
 
             <!-- Nav Item - Pages Collapse Menu -->
+
+             <?php 
+           if($_SESSION['user']['level'] != 'peminjam') :
+            ?>
             <li class="nav-item">
-                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
-                    aria-expanded="true" aria-controls="collapseTwo">
+                 <a class="nav-link collapsed" href="index.php?page=buku" >
                     <i class="fas fa-fw fa-cog"></i>
                     <span>buku</span>
                 </a>
@@ -118,6 +114,7 @@ if (!isset($_SESSION['user'])) {
                     </div>
                 </div> -->
             </li>
+             <?php endif; ?>
 
             <!-- Nav Item - Charts -->
             <li class="nav-item">
@@ -370,11 +367,11 @@ if (!isset($_SESSION['user'])) {
                 <div class="container-fluid">
 
                     <!-- Page Heading -->
-                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                    <!-- <div class="d-sm-flex align-items-center justify-content-between mb-4">
                         <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
                         <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i
                                 class="fas fa-download fa-sm text-white-50"></i> Generate Report</a>
-                    </div>
+                    </div> -->
 
                     <!-- Content Row -->
                     <div class="row">
